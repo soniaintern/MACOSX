@@ -16,7 +16,7 @@ import './App.css'
 import FrontiresLogo from "./assets/Frontiers Logo.jpg";
 import Eternity from "./assets/Eternity Forwarder Logo.jpg";
 import D2F from "./assets/D2f logo.jpg";
-import Trumart from "./assets/Trumart.jpg";
+import Trumart from "./assets/trumart.jpg";
 
 const COMPANIES = [
   {
