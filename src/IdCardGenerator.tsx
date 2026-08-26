@@ -13,9 +13,41 @@ import {
   useTheme
 } from "@mui/material"
 import './App.css'
+import FrontiresLogo from "./assets/Frontiers Logo.jpg";
+import Eternity from "./assets/Eternity Forwarder Logo.jpg";
+import D2F from "./assets/D2f logo.jpg";
+import Trumart from "./assets/Trumart.jpg";
 
-
-
+const COMPANIES = [
+  {
+    name: 'Frontier Agrotech Private Limited',
+    logoUrl: FrontiresLogo
+  },
+  {
+    name: 'Frontier Agencies Private Limited',
+    logoUrl: FrontiresLogo
+  },
+  {
+    name: 'D2F Services Private Limited',
+    logoUrl: D2F
+  },
+  {
+    name: 'Trumart Ecom Private Limited',
+    logoUrl: Trumart
+  },
+  {
+    name: 'FCC AgChem Services LLP',
+    logoUrl: FrontiresLogo
+  },
+  {
+    name: 'Eternity Forwarders Private Limited',
+    logoUrl: Eternity
+  },
+  {
+    name: 'Frontier Pest Controls Limited',
+    logoUrl: FrontiresLogo
+  }
+]
 
 interface Details {
   logo: any
@@ -59,10 +91,16 @@ function IdCardGenerator() {
       }).finally(() => setDownloading(false))
   }, [idCard, details])
 
-
-  // useEffect(() => {
-  //   setDetails({} as Details)
-  // }, [])
+  
+  const handleCompanyChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const selectedName = e.target.value
+    const selectedCompany = COMPANIES.find(c => c.name === selectedName)
+    setDetails(prev => ({
+      ...prev,
+      companyName: selectedName,
+      logo: selectedCompany ? selectedCompany.logoUrl : ''
+    }))
+  }
 
   return (
     <>
@@ -96,32 +134,21 @@ function IdCardGenerator() {
             <Grid container columnSpacing={2} rowSpacing={2}>
               <Grid size={12}>
                 <TextField
-                  fullWidth size="small" label="Company Name"
+                  select
+                  fullWidth
+                  size="small"
+                  label="Company Name"
                   value={details?.companyName || ''}
-                  onChange={(e: ChangeEvent<HTMLInputElement>) => setDetails(prev => ({ ...prev, companyName: e.target.value }))}
-                />
+                  onChange={handleCompanyChange}
+                >
+                  {COMPANIES.map((company) => (
+                    <MenuItem key={company.name} value={company.name}>
+                      {company.name}
+                    </MenuItem>
+                  ))}
+                </TextField>
               </Grid>
-              <Grid size={12}>
-                <TextField
-  label={'Company Logo'}
-  placeholder={'Select logo'}
-  size={'small'}
-  fullWidth
-  type={'file'}
-  focused
-  slotProps={{
-    htmlInput: {
-      accept: 'image/*',
-    },
-  }}
-  onChange={(e: ChangeEvent<HTMLInputElement>) => {
-                    const file = e.target?.files && e.target?.files[0]
-                    if (file) {
-                      setDetails(prev => ({ ...prev, logo: URL.createObjectURL(file) }))
-                    }
-                  }} />
-              </Grid>
-              <Grid size={12}>
+                           <Grid size={12}>
                 <TextField
                   fullWidth size="small" label="Employee Name"
                   value={details?.empName || ''}
@@ -130,17 +157,17 @@ function IdCardGenerator() {
               </Grid>
               <Grid size={12}>
                 <TextField
-  fullWidth
-  label={'Employee Photo'}
-  placeholder={'Select photo'}
-  size={'small'}
-  type={'file'}
-  focused
-  slotProps={{
-    htmlInput: {
-      accept: 'image/*',
-    },
-  }}
+                  fullWidth
+                  label={'Employee Photo'}
+                  placeholder={'Select photo'}
+                  size={'small'}
+                  type={'file'}
+                  focused
+                  slotProps={{
+                    htmlInput: {
+                      accept: 'image/*',
+                    },
+                  }}
                   onChange={(e: ChangeEvent<HTMLInputElement>) => {
                     const file = e.target?.files && e.target?.files[0]
                     if (file) {
@@ -202,8 +229,8 @@ function IdCardGenerator() {
                 <Autocomplete
                   value={details?.localAddress || null}
                   onChange={(_, newValue: string | null) => {
-  setDetails(prev => ({ ...prev, localAddress: newValue || '' }));
-}}
+                    setDetails(prev => ({ ...prev, localAddress: newValue || '' }));
+                  }}
                   options={localAddresses}
                   fullWidth
                   isOptionEqualToValue={((option, value) => option === value)}
@@ -303,7 +330,6 @@ function IdCardGenerator() {
                       alignItems: 'center',
                       '& *': {
                         fontFamily: `${theme.typography.h1.fontFamily} !important`,
-                        // fontFamily: 'system-ui !important',
                       },
                       '& .userImage': {
                         mb: 1, mt: 2,
@@ -370,7 +396,6 @@ function IdCardGenerator() {
                               textAlign: 'center',
                               pl: 2,
                               borderLeft: '1px solid #838383',
-                              // flexGrow: `1.5 !important`
                             },
                             '& .MuiTypography-root': {
                               fontWeight: 600,
@@ -382,7 +407,6 @@ function IdCardGenerator() {
                                 color: '#505050',
                                 fontWeight: 500,
                                 fontSize: '0.40cm',
-                                // lineHeight: '0.45cm',
                               },
                             },
                           },
@@ -410,7 +434,6 @@ function IdCardGenerator() {
                               alignItems: 'center',
                               width: '100%',
                               gap: 1,
-                              // alignItems: 'baseline !important',
                               '&.single': {
                                 whiteSpace: 'nowrap',
                               },
