@@ -1,7 +1,17 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import { toJpeg } from 'html-to-image'
-import { Autocomplete, Box, Button, Grid, MenuItem, Skeleton, TextField, Typography, useTheme } from "@mui/material"
+import {
+  Autocomplete,
+  Box,
+  Button,
+  Grid,
+  MenuItem,
+  Skeleton,
+  TextField,
+  Typography,
+  useTheme
+} from "@mui/material"
 import './App.css'
 
 
@@ -50,9 +60,9 @@ function IdCardGenerator() {
   }, [idCard, details])
 
 
-  useEffect(() => {
-    setDetails({} as Details)
-  }, [])
+  // useEffect(() => {
+  //   setDetails({} as Details)
+  // }, [])
 
   return (
     <>
@@ -93,16 +103,18 @@ function IdCardGenerator() {
               </Grid>
               <Grid size={12}>
                 <TextField
-                  label={'Company Logo'}
-                  placeholder={'Select logo'}
-                  size={'small'}
-                  fullWidth
-                  type={'file'}
-                  focused
-                  inputProps={{
-                    accept: 'image/*',
-                  }}
-                  onChange={(e: ChangeEvent<HTMLInputElement>) => {
+  label={'Company Logo'}
+  placeholder={'Select logo'}
+  size={'small'}
+  fullWidth
+  type={'file'}
+  focused
+  slotProps={{
+    htmlInput: {
+      accept: 'image/*',
+    },
+  }}
+  onChange={(e: ChangeEvent<HTMLInputElement>) => {
                     const file = e.target?.files && e.target?.files[0]
                     if (file) {
                       setDetails(prev => ({ ...prev, logo: URL.createObjectURL(file) }))
@@ -118,15 +130,17 @@ function IdCardGenerator() {
               </Grid>
               <Grid size={12}>
                 <TextField
-                  fullWidth
-                  label={'Employee Photo'}
-                  placeholder={'Select photo'}
-                  size={'small'}
-                  type={'file'}
-                  focused
-                  inputProps={{
-                    accept: 'image/*',
-                  }}
+  fullWidth
+  label={'Employee Photo'}
+  placeholder={'Select photo'}
+  size={'small'}
+  type={'file'}
+  focused
+  slotProps={{
+    htmlInput: {
+      accept: 'image/*',
+    },
+  }}
                   onChange={(e: ChangeEvent<HTMLInputElement>) => {
                     const file = e.target?.files && e.target?.files[0]
                     if (file) {
@@ -187,9 +201,9 @@ function IdCardGenerator() {
               <Grid size={12}>
                 <Autocomplete
                   value={details?.localAddress || null}
-                  onChange={(event: any, newValue: string | null) => {
-                    setDetails(prev => ({ ...prev, localAddress: newValue || '' }));
-                  }}
+                  onChange={(_, newValue: string | null) => {
+  setDetails(prev => ({ ...prev, localAddress: newValue || '' }));
+}}
                   options={localAddresses}
                   fullWidth
                   isOptionEqualToValue={((option, value) => option === value)}

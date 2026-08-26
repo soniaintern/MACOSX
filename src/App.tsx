@@ -1,12 +1,7 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { ChangeEvent } from 'react'
-import { toJpeg } from 'html-to-image'
-import { Autocomplete, Box, Button, createTheme, CssBaseline, Grid, MenuItem, Skeleton, TextField, ThemeProvider, Typography, useTheme } from "@mui/material"
+import { useMemo } from 'react'
+import { createTheme, CssBaseline, ThemeProvider } from '@mui/material'
 import './App.css'
 import IdCardGenerator from './IdCardGenerator'
-
-
-
 
 function App() {
 
