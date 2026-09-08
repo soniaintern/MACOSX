@@ -17,6 +17,7 @@ import FrontiresLogo from "./assets/Frontiers Logo.jpg";
 import Eternity from "./assets/Eternity Forwarder Logo.jpg";
 import D2F from "./assets/D2f logo.jpg";
 import Trumart from "./assets/trumart.jpg";
+import Venture from "./assets/venture.jpg";
 
 const COMPANIES = [
   {
@@ -46,6 +47,10 @@ const COMPANIES = [
   {
     name: 'Frontier Pest Controls Limited',
     logoUrl: FrontiresLogo
+  },
+  {
+    name: 'Frontier Ventures Private Limited',
+    logoUrl: Venture
   }
 ]
 
